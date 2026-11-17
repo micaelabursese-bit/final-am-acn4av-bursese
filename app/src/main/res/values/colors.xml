@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Paleta Maggio Kart (misma que la web) -->
+    <!-- Paleta Maggio Kart (misma que la web, con acento naranja) -->
     <color name="background_dark">#0D0D0F</color>
     <color name="surface_card">#1C1C1F</color>
     <color name="surface_card_alt">#2A2A2E</color>
     <color name="border_subtle">#333338</color>
-    <color name="racing_red">#C0392B</color>
-    <color name="racing_red_dark">#A52F23</color>
+    <color name="racing_red">#E65A08</color>
+    <color name="racing_red_dark">#C5460A</color>
     <color name="accent_blue">#4F7BE8</color>
     <color name="text_white">#FFFFFF</color>
     <color name="text_gray">#9A9AA2</color>
