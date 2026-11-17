@@ -4,7 +4,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#0F1012"
+    android:background="@drawable/bg_screen"
     android:padding="20dp">
 
     <!-- Botón Volver -->
@@ -14,10 +14,11 @@
         android:layout_height="36dp"
         android:layout_marginTop="12dp"
         android:background="@drawable/bg_pill_button"
+        android:fontFamily="@font/barlow_semibold"
         android:paddingStart="16dp"
         android:paddingEnd="16dp"
         android:text="@string/btn_volver"
-        android:textColor="#FFFFFF"
+        android:textColor="@color/text_white"
         android:textSize="13sp"
         app:backgroundTint="@null"
         app:layout_constraintTop_toTopOf="parent"
@@ -28,10 +29,11 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="16dp"
+        android:fontFamily="@font/barlow_condensed_extrabold_italic"
+        android:includeFontPadding="false"
         android:text="@string/title_experiencia"
-        android:textColor="#FFFFFF"
-        android:textSize="22sp"
-        android:textStyle="bold"
+        android:textColor="@color/text_white"
+        android:textSize="36sp"
         app:layout_constraintTop_toBottomOf="@id/btnVolverExp"
         app:layout_constraintStart_toStartOf="parent" />
 
@@ -51,7 +53,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/label_fecha"
-            android:textColor="#A0A0A0"
+            android:textColor="@color/text_gray"
             android:textSize="13sp" />
 
         <Button
@@ -61,10 +63,11 @@
             android:layout_marginTop="6dp"
             android:layout_marginBottom="12dp"
             android:background="@drawable/bg_card"
+            android:fontFamily="@font/barlow_medium"
             android:gravity="start|center_vertical"
             android:padding="12dp"
-            android:text="Seleccionar fecha"
-            android:textColor="#FFFFFF"
+            android:text="@string/btn_seleccionar_fecha"
+            android:textColor="@color/text_white"
             app:backgroundTint="@null" />
 
         <!-- Tipo de Sesión -->
@@ -72,7 +75,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/label_tipo_sesion"
-            android:textColor="#A0A0A0"
+            android:textColor="@color/text_gray"
             android:textSize="13sp" />
 
         <RadioGroup
@@ -85,20 +88,20 @@
 
             <RadioButton
                 android:id="@+id/rbCarrera"
-                android:layout_width="wrap_content"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:checked="true"
-                android:text="Carrera"
-                android:textColor="#FFFFFF" />
+                android:text="@string/rb_carrera"
+                android:textColor="@color/text_white" />
 
             <RadioButton
                 android:id="@+id/rbPractica"
-                android:layout_width="wrap_content"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:text="Práctica"
-                android:textColor="#FFFFFF" />
+                android:text="@string/rb_practica"
+                android:textColor="@color/text_white" />
         </RadioGroup>
 
         <!-- Campo de Comentarios / Sensaciones -->
@@ -106,7 +109,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/label_comentarios"
-            android:textColor="#A0A0A0"
+            android:textColor="@color/text_gray"
             android:textSize="13sp" />
 
         <EditText
@@ -117,13 +120,14 @@
             android:background="@drawable/bg_card"
             android:gravity="top|start"
             android:hint="@string/hint_comentarios"
+            android:inputType="textMultiLine"
             android:padding="12dp"
-            android:textColor="#FFFFFF"
-            android:textColorHint="#606060"
+            android:textColor="@color/text_white"
+            android:textColorHint="@color/text_hint"
             android:textSize="14sp" />
     </LinearLayout>
 
-    <!-- ScrollView que contendrá los elementos agregados por código Java -->
+    <!-- ScrollView que contiene los elementos agregados por código Java -->
     <ScrollView
         android:id="@+id/scrollExperiencias"
         android:layout_width="0dp"
@@ -149,9 +153,10 @@
         android:layout_width="match_parent"
         android:layout_height="48dp"
         android:background="@drawable/bg_button_red"
+        android:fontFamily="@font/barlow_semibold"
         android:text="@string/btn_guardar_experiencia"
-        android:textColor="#FFFFFF"
-        android:textStyle="bold"
+        android:textColor="@color/text_white"
+        android:textSize="15sp"
         app:backgroundTint="@null"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent"

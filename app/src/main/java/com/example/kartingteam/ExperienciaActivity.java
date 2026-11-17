@@ -1,7 +1,6 @@
 package com.example.kartingteam;
 
 import android.app.DatePickerDialog;
-import android.graphics.Color;
 import android.os.Bundle;
 import android.text.TextUtils;
 import android.view.View;
@@ -13,7 +12,10 @@ import android.widget.RadioButton;
 import android.widget.RadioGroup;
 import android.widget.TextView;
 import android.widget.Toast;
+
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.content.ContextCompat;
+
 import java.util.Calendar;
 
 public class ExperienciaActivity extends AppCompatActivity {
@@ -85,11 +87,11 @@ public class ExperienciaActivity extends AppCompatActivity {
         String fecha = btnFecha.getText().toString();
 
         if (TextUtils.isEmpty(comentarios)) {
-            Toast.makeText(this, "Por favor ingrese un comentario", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, R.string.msg_comentario_vacio, Toast.LENGTH_SHORT).show();
             return;
         }
 
-        // CORRECCIÓN CRÍTICA: Validar si hay un RadioButton seleccionado
+        // Validar si hay un RadioButton seleccionado
         int selectedId = rgTipoSesion.getCheckedRadioButtonId();
         String tipoSesion = "Sesión"; // Valor por defecto si no se selecciona nada
 
@@ -117,16 +119,17 @@ public class ExperienciaActivity extends AppCompatActivity {
 
         // 2. Encabezado de la tarjeta (Fecha y Tipo de Sesión)
         TextView tvHeader = new TextView(this);
-        String textoHeader = "🏎️ " + tipoSesion + " • " + (fecha.equals("Seleccionar fecha") ? "Hoy" : fecha);
-        tvHeader.setText(textoHeader);
-        tvHeader.setTextColor(Color.parseColor("#FF3B30"));
+        String fechaMostrada = fecha.equals(getString(R.string.btn_seleccionar_fecha))
+                ? getString(R.string.label_hoy) : fecha;
+        tvHeader.setText("🏎️ " + tipoSesion + " • " + fechaMostrada);
+        tvHeader.setTextColor(ContextCompat.getColor(this, R.color.racing_red));
         tvHeader.setTextSize(13);
         tvHeader.setTypeface(null, android.graphics.Typeface.BOLD);
 
         // 3. Contenido de los comentarios
         TextView tvBody = new TextView(this);
         tvBody.setText(comentarios);
-        tvBody.setTextColor(Color.WHITE);
+        tvBody.setTextColor(ContextCompat.getColor(this, R.color.text_white));
         tvBody.setTextSize(14);
         tvBody.setPadding(0, 8, 0, 0);
 
@@ -134,12 +137,12 @@ public class ExperienciaActivity extends AppCompatActivity {
         tarjeta.addView(tvHeader);
         tarjeta.addView(tvBody);
 
-        // 5. Agregar la tarjeta al contenedor
+        // 5. Agregar la tarjeta al contenedor (la más nueva arriba)
         contenedorExperiencias.addView(tarjeta, 0);
 
         // Limpieza de inputs
-        Toast.makeText(this, "¡Experiencia agregada!", Toast.LENGTH_SHORT).show();
+        Toast.makeText(this, R.string.msg_experiencia_agregada, Toast.LENGTH_SHORT).show();
         etComentarios.setText("");
-        btnFecha.setText("Seleccionar fecha");
+        btnFecha.setText(R.string.btn_seleccionar_fecha);
     }
 }
