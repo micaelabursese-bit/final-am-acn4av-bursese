@@ -5,12 +5,19 @@ import android.graphics.drawable.GradientDrawable;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
 
+import com.bumptech.glide.Glide;
+
 public class MainActivity extends AppCompatActivity {
+
+    // Foto del piloto alojada en GitHub (se descarga con Glide)
+    private static final String URL_FOTO_PILOTO =
+            "https://raw.githubusercontent.com/micaelabursese-bit/parcial-1-am-acn5av-bursese/main/app/src/main/res/drawable/foto_piloto.png";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -51,6 +58,15 @@ public class MainActivity extends AppCompatActivity {
                 startActivity(intent);
             }
         });
+
+        // 5. Glide: carga la foto del piloto desde una URL (con imagen local de respaldo)
+        ImageView imgDriver = findViewById(R.id.imgDriver);
+        Glide.with(this)
+                .load(URL_FOTO_PILOTO)
+                .placeholder(R.drawable.foto_piloto)
+                .error(R.drawable.foto_piloto)
+                .centerCrop()
+                .into(imgDriver);
     }
 
     private void generarBarrasProgresoDinamicas(LinearLayout container) {
@@ -69,7 +85,7 @@ public class MainActivity extends AppCompatActivity {
             params.setMargins(margen, 0, margen, 0);
             segment.setLayoutParams(params);
 
-            // Segmento redondeado: rojo si la carrera ya se corrió, gris si no
+            // Segmento redondeado: naranja si la carrera ya se corrió, gris si no
             GradientDrawable forma = new GradientDrawable();
             forma.setCornerRadius(3 * density);
             forma.setColor(ContextCompat.getColor(this,
