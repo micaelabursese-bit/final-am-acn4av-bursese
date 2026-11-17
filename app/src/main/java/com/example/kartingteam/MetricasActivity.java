@@ -17,8 +17,15 @@ public class MetricasActivity extends AppCompatActivity {
 
     // Datos de la última sesión (los mismos que usa la versión web)
     private static final float[] VUELTAS = {50.87f, 48.78f, 48.5f, 48.3f, 48.6f, 48.2f, 48.0f, 47.95f};
-    private static final float[] TEMP_MOTOR = {76f, 80f, 84f, 86f, 87f, 88f, 88f, 89f};
+
+    // Temperatura del motor (°C) por vuelta: arranca frío y se estabiliza en 48-49 (tope 50)
+    private static final float[] TEMP_MOTOR = {40f, 45f, 47f, 48f, 49f, 48f, 49f, 49f};
+
     private static final String[] ETIQUETAS = {"V1", "V2", "V3", "V4", "V5", "V6", "V7", "V8"};
+
+    // Presión de neumáticos (gr): ideal 950 por goma, con tolerancia de 10 gr
+    private static final int PRESION_IDEAL = 950;
+    private static final int PRESION_TOLERANCIA = 10;
 
     private LinearLayout containerMetrics;
     private Button btnVueltas, btnTemperaturas;
@@ -102,7 +109,7 @@ public class MetricasActivity extends AppCompatActivity {
         containerMetrics.addView(crearTarjetaGrafico(
                 getString(R.string.metricas_chart_motor), TEMP_MOTOR, "%.0f°"));
 
-        // Temperatura de neumáticos
+        // Presión de neumáticos (azul = dentro del ideal, naranja = fuera de rango)
         TextView tvTitulo = new TextView(this);
         tvTitulo.setText(R.string.metricas_neumaticos);
         tvTitulo.setAllCaps(true);
@@ -113,14 +120,21 @@ public class MetricasActivity extends AppCompatActivity {
         containerMetrics.addView(tvTitulo);
 
         LinearLayout fila1 = crearFila();
-        fila1.addView(crearTarjetaStat(getString(R.string.tire_del_izq), "78 °C", R.color.accent_blue, 8));
-        fila1.addView(crearTarjetaStat(getString(R.string.tire_del_der), "92 °C", R.color.racing_red, 0));
+        fila1.addView(crearTarjetaPresion(getString(R.string.tire_del_izq), 950, 8));
+        fila1.addView(crearTarjetaPresion(getString(R.string.tire_del_der), 955, 0));
         containerMetrics.addView(fila1);
 
         LinearLayout fila2 = crearFila();
-        fila2.addView(crearTarjetaStat(getString(R.string.tire_tras_izq), "74 °C", R.color.accent_blue, 8));
-        fila2.addView(crearTarjetaStat(getString(R.string.tire_tras_der), "81 °C", R.color.accent_blue, 0));
+        fila2.addView(crearTarjetaPresion(getString(R.string.tire_tras_izq), 945, 8));
+        fila2.addView(crearTarjetaPresion(getString(R.string.tire_tras_der), 965, 0));
         containerMetrics.addView(fila2);
+    }
+
+    // Tarjeta de presión: azul si está dentro de la tolerancia del ideal, naranja si no
+    private View crearTarjetaPresion(String label, int presion, int margenFinalDp) {
+        boolean dentroDelIdeal = Math.abs(presion - PRESION_IDEAL) <= PRESION_TOLERANCIA;
+        int color = dentroDelIdeal ? R.color.accent_blue : R.color.racing_red;
+        return crearTarjetaStat(label, presion + " gr", color, margenFinalDp);
     }
 
     // Fila horizontal para acomodar tarjetas una al lado de la otra

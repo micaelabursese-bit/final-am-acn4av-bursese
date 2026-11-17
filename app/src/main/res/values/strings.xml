@@ -8,11 +8,11 @@
     <string name="team_name">Equipo Maggio Kart</string>
     <string name="category">Categoría General Livianos • Competencia ProKart</string>
     <string name="stat_position_label">Posición</string>
-    <string name="stat_position_value">#02</string>
+    <string name="stat_position_value">#01</string>
     <string name="stat_points_label">Puntos</string>
     <string name="stat_points_value">186</string>
     <string name="stat_podiums_label">Podios</string>
-    <string name="stat_podiums_value">5</string>
+    <string name="stat_podiums_value">4</string>
     <string name="title_progreso">PROGRESO DE TEMPORADA</string>
     <string name="btn_ver_metricas">Ver métricas</string>
 
@@ -20,14 +20,14 @@
     <string name="btn_volver">‹ Volver</string>
     <string name="title_metricas">MÉTRICAS</string>
     <string name="tab_vueltas">Vueltas</string>
-    <string name="tab_temperaturas">Temperaturas</string>
+    <string name="tab_temperaturas">Motor y gomas</string>
     <string name="label_tiempo_vuelta">Tiempo por vuelta</string>
     <string name="val_tiempo_vuelta">48.65 PROM.</string>
     <string name="label_consistencia">Consistencia</string>
     <string name="val_consistencia">94%</string>
     <string name="label_mejor_vuelta">Mejor vuelta</string>
     <string name="val_mejor_vuelta">47.95</string>
-    <string name="title_temperaturas_neumaticos">TEMPERATURA DE NEUMATICOS</string>
+    <string name="title_temperaturas_neumaticos">TEMPERATURA DE NEUMÁTICOS</string>
 
     <!-- Textos para la Pantalla de Experiencia (ExperienciaActivity) -->
     <string name="btn_experiencia">Experiencia / Sensaciones</string>
@@ -45,8 +45,8 @@
     <string name="title_setup">Setup del Kart</string>
     <string name="label_setup_numero">Setup usado</string>
     <string name="label_corona">Corona</string>
-    <string name="label_presion_frio">Presión en frío</string>
-    <string name="label_presion_caliente">Presión en caliente</string>
+    <string name="label_presion_frio">Presión en frío (gr)</string>
+    <string name="label_presion_caliente">Presión en caliente (gr)</string>
     <string name="label_neumaticos">Neumáticos (tipo y uso)</string>
     <string name="label_altura_eje">Altura de eje</string>
     <string name="check_tensores">Lleva tensores</string>
@@ -62,7 +62,7 @@
     <string name="hero_label">PILOTO DESTACADO</string>
     <string name="driver_first">AGUSTÍN</string>
     <string name="driver_last">RINCÓN</string>
-    <string name="hero_number">02</string>
+    <string name="hero_number">01</string>
     <string name="label_carreras">Carreras</string>
     <string name="season_value">4/6</string>
     <string name="btn_ver_metricas_flecha">Ver métricas →</string>
@@ -76,9 +76,17 @@
     <string name="metricas_min">Mínima</string>
     <string name="metricas_max">Máxima</string>
     <string name="metricas_chart_motor">Temperatura del motor por vuelta</string>
-    <string name="metricas_neumaticos">Temperatura de neumáticos</string>
+    <string name="metricas_neumaticos">Presión de neumáticos (ideal 950 gr)</string>
     <string name="tire_del_izq">Delantero izq.</string>
     <string name="tire_del_der">Delantero der.</string>
     <string name="tire_tras_izq">Trasero izq.</string>
     <string name="tire_tras_der">Trasero der.</string>
+
+    <!-- Experiencia: textos que estaban fijos -->
+    <string name="btn_seleccionar_fecha">Seleccionar fecha</string>
+    <string name="rb_carrera">Carrera</string>
+    <string name="rb_practica">Práctica</string>
+    <string name="label_hoy">Hoy</string>
+    <string name="msg_comentario_vacio">Por favor ingresá un comentario</string>
+    <string name="msg_experiencia_agregada">¡Experiencia agregada!</string>
 </resources>
