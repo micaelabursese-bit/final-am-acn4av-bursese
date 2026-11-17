@@ -4,7 +4,7 @@
 - Materia: Aplicaciones Móviles
 - Institución: Escuela Da Vinci
 - Alumna: Micaela Bursese
-- Comisión: ACN5AV
+- Comisión: ACN4AV
 - Proyecto: Karting Team App - Equipo Maggio Kart
 
 ## Descripción del Proyecto
