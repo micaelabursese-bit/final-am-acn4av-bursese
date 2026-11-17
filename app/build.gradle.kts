@@ -1,5 +1,6 @@
 plugins {
     alias(libs.plugins.android.application)
+    id("com.google.gms.google-services")
 }
 
 android {
@@ -38,7 +39,9 @@ dependencies {
     implementation(libs.material)
     implementation("com.squareup.retrofit2:retrofit:2.11.0")
     implementation("com.squareup.retrofit2:converter-gson:2.11.0")
-    implementation("com.github.bumptech.glide:glide:4.16.0") // NUEVA: Glide (carga de imágenes por URL)
+    implementation("com.github.bumptech.glide:glide:4.16.0") // Glide (carga de imágenes por URL)
+    implementation(platform("com.google.firebase:firebase-bom:33.7.0")) // NUEVO: Firebase BoM
+    implementation("com.google.firebase:firebase-firestore") // NUEVO: Firestore
     testImplementation(libs.junit)
     androidTestImplementation(libs.espresso.core)
     androidTestImplementation(libs.ext.junit)

@@ -89,4 +89,12 @@
     <string name="label_hoy">Hoy</string>
     <string name="msg_comentario_vacio">Por favor ingresá un comentario</string>
     <string name="msg_experiencia_agregada">¡Experiencia agregada!</string>
+
+    <!-- Setup: textos nuevos (Firestore) -->
+    <string name="valor_si">Sí</string>
+    <string name="valor_no">No</string>
+    <string name="msg_setup_guardado">¡Setup guardado!</string>
+    <string name="msg_setup_guardado_piloto">¡Setup guardado para %1$s!</string>
+    <string name="error_setup_nube">No se pudo guardar en la nube. Revisá tu conexión.</string>
+    <string name="error_setup_cargar">No se pudieron cargar los setups guardados.</string>
 </resources>

@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "1034427209996",
+    "project_id": "karting-team",
+    "storage_bucket": "karting-team.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1034427209996:android:9bb6c88d2b146ee2485129",
+        "android_client_info": {
+          "package_name": "com.example.kartingteam"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAjUXC7Gd03kYnEJdT2VO5epk-xMPYzqKQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
