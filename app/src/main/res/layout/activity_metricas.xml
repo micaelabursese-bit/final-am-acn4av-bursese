@@ -24,6 +24,24 @@
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintStart_toStartOf="parent" />
 
+    <!-- Botón para cargar una sesión nueva -->
+    <Button
+        android:id="@+id/btnCargarSesion"
+        android:layout_width="wrap_content"
+        android:layout_height="36dp"
+        android:layout_marginTop="16dp"
+        android:layout_marginEnd="10dp"
+        android:background="@drawable/bg_button_red"
+        android:fontFamily="@font/barlow_semibold"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:text="@string/btn_cargar_sesion"
+        android:textColor="@color/text_white"
+        android:textSize="13sp"
+        app:backgroundTint="@null"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintEnd_toStartOf="@id/cardLogoMetricas" />
+
     <!-- Logo arriba a la derecha -->
     <androidx.cardview.widget.CardView
         android:id="@+id/cardLogoMetricas"
@@ -47,7 +65,7 @@
     <!-- Etiqueta + título -->
     <TextView
         android:id="@+id/tvLabelSesion"
-        android:layout_width="wrap_content"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginTop="20dp"
         android:fontFamily="@font/barlow_semibold"
@@ -56,7 +74,8 @@
         android:textColor="@color/racing_red"
         android:textSize="11sp"
         app:layout_constraintTop_toBottomOf="@id/btnVolver"
-        app:layout_constraintStart_toStartOf="parent" />
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
 
     <TextView
         android:id="@+id/tvTitleMetricas"

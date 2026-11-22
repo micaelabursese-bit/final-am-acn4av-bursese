@@ -33,6 +33,10 @@
         <!-- Pantalla de Setup del Kart -->
         <activity android:name=".SetupActivity" android:exported="false" />
 
+        <activity
+            android:name=".CargarSesionActivity"
+            android:exported="false" />
+
     </application>
 
 </manifest>
