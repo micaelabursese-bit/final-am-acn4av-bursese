@@ -97,4 +97,37 @@
     <string name="msg_setup_guardado_piloto">¡Setup guardado para %1$s!</string>
     <string name="error_setup_nube">No se pudo guardar en la nube. Revisá tu conexión.</string>
     <string name="error_setup_cargar">No se pudieron cargar los setups guardados.</string>
+
+    <!-- Setup: campos pedidos por el mecánico -->
+    <string name="label_clima">Temperatura del día (°C)</string>
+    <string name="label_estado_pista">Estado de la pista</string>
+    <string name="pista_seca">Seca</string>
+    <string name="pista_humeda">Húmeda</string>
+    <string name="pista_mojada">Mojada</string>
+    <string name="label_barra_delantera">Barra delantera</string>
+    <string name="label_alineacion">Alineación (final del día)</string>
+    <string name="check_mejor_vuelta">Setup de la mejor vuelta de la tanda</string>
+    <string name="badge_mejor_vuelta">★ Mejor vuelta</string>
+    <string name="label_pista_card">Pista</string>
+    <string name="label_clima_card">Clima</string>
+
+    <!-- Experiencia: Firestore -->
+    <string name="error_exp_nube">No se pudo guardar la experiencia en la nube</string>
+    <string name="error_exp_cargar">No se pudieron cargar las experiencias</string>
+
+    <!-- Cargar sesión -->
+    <string name="title_cargar_sesion">Cargar sesión</string>
+    <string name="btn_cargar_sesion">+ Cargar</string>
+    <string name="btn_guardar_sesion">Guardar sesión</string>
+    <string name="cs_label_vueltas">Tiempos de vuelta (separados por espacio)</string>
+    <string name="cs_hint_vueltas">50.87 48.78 48.50</string>
+    <string name="cs_label_temp">Temperatura del motor por vuelta, °C (separadas por espacio)</string>
+    <string name="cs_hint_temp">40 45 47</string>
+    <string name="cs_label_presiones">Presión de neumáticos (gr)</string>
+    <string name="cs_error_vueltas">Cargá al menos 2 tiempos de vuelta válidos</string>
+    <string name="cs_error_temp">Las temperaturas tienen que ser válidas y la misma cantidad que las vueltas</string>
+    <string name="cs_error_presion">Completá la presión de los 4 neumáticos</string>
+    <string name="cs_msg_guardada">Sesión guardada</string>
+    <string name="cs_error_nube">No se pudo guardar la sesión en la nube</string>
+    <string name="cs_error_cargar">No se pudo cargar la última sesión</string>
 </resources>
