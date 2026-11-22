@@ -25,10 +25,10 @@ public class SetupActivity extends AppCompatActivity {
 
     private static final String COLECCION = "setups";
 
-    private RadioGroup rgSetupNumero;
-    private EditText etCorona, etPresionFrio, etPresionCaliente;
-    private EditText etNeumaticos, etAlturaEje, etNotasSetup;
-    private CheckBox cbTensores;
+    private RadioGroup rgSetupNumero, rgEstadoPista;
+    private EditText etClima, etCorona, etPresionFrio, etPresionCaliente;
+    private EditText etNeumaticos, etAlturaEje, etBarraDelantera, etAlineacion, etNotasSetup;
+    private CheckBox cbTensores, cbMejorVuelta;
     private LinearLayout contenedorSetups;
     private String nombrePiloto;
     private FirebaseFirestore db;
@@ -42,13 +42,18 @@ public class SetupActivity extends AppCompatActivity {
         Button btnVolver = findViewById(R.id.btnVolverSetup);
         Button btnGuardar = findViewById(R.id.btnGuardarSetup);
         rgSetupNumero = findViewById(R.id.rgSetupNumero);
+        rgEstadoPista = findViewById(R.id.rgEstadoPista);
+        etClima = findViewById(R.id.etClima);
         etCorona = findViewById(R.id.etCorona);
         etPresionFrio = findViewById(R.id.etPresionFrio);
         etPresionCaliente = findViewById(R.id.etPresionCaliente);
         etNeumaticos = findViewById(R.id.etNeumaticos);
         etAlturaEje = findViewById(R.id.etAlturaEje);
+        etBarraDelantera = findViewById(R.id.etBarraDelantera);
+        etAlineacion = findViewById(R.id.etAlineacion);
         etNotasSetup = findViewById(R.id.etNotasSetup);
         cbTensores = findViewById(R.id.cbTensores);
+        cbMejorVuelta = findViewById(R.id.cbMejorVuelta);
         contenedorSetups = findViewById(R.id.contenedorSetups);
 
         // Base de datos en la nube (Firestore)
@@ -87,34 +92,31 @@ public class SetupActivity extends AppCompatActivity {
             return;
         }
 
-        // Qué setup (1 a 4) está seleccionado
-        RadioButton rbSeleccionado = findViewById(rgSetupNumero.getCheckedRadioButtonId());
-        String numeroSetup = rbSeleccionado.getText().toString();
+        // Qué setup (1 a 4) y qué estado de pista están seleccionados
+        RadioButton rbSetup = findViewById(rgSetupNumero.getCheckedRadioButtonId());
+        RadioButton rbPista = findViewById(rgEstadoPista.getCheckedRadioButtonId());
 
-        String presionFrio = etPresionFrio.getText().toString().trim();
-        String presionCaliente = etPresionCaliente.getText().toString().trim();
-        String alturaEje = etAlturaEje.getText().toString().trim();
-        boolean tensores = cbTensores.isChecked();
-        String notas = etNotasSetup.getText().toString().trim();
-
-        // 1) Tarjeta en pantalla (la más nueva arriba)
-        contenedorSetups.addView(
-                crearTarjeta(numeroSetup, corona, neumaticos, presionFrio,
-                        presionCaliente, alturaEje, tensores, notas), 0);
-
-        // 2) Guardado en Firestore
         Map<String, Object> setup = new HashMap<>();
         setup.put("piloto", nombrePiloto != null ? nombrePiloto : "");
-        setup.put("numeroSetup", numeroSetup);
+        setup.put("numeroSetup", rbSetup.getText().toString());
+        setup.put("climaC", etClima.getText().toString().trim());
+        setup.put("estadoPista", rbPista.getText().toString());
         setup.put("corona", corona);
         setup.put("neumaticos", neumaticos);
-        setup.put("presionFrio", presionFrio);
-        setup.put("presionCaliente", presionCaliente);
-        setup.put("alturaEje", alturaEje);
-        setup.put("tensores", tensores);
-        setup.put("notas", notas);
+        setup.put("presionFrio", etPresionFrio.getText().toString().trim());
+        setup.put("presionCaliente", etPresionCaliente.getText().toString().trim());
+        setup.put("alturaEje", etAlturaEje.getText().toString().trim());
+        setup.put("barraDelantera", etBarraDelantera.getText().toString().trim());
+        setup.put("alineacion", etAlineacion.getText().toString().trim());
+        setup.put("tensores", cbTensores.isChecked());
+        setup.put("mejorVuelta", cbMejorVuelta.isChecked());
+        setup.put("notas", etNotasSetup.getText().toString().trim());
         setup.put("creado", System.currentTimeMillis());
 
+        // 1) Tarjeta en pantalla (la más nueva arriba)
+        contenedorSetups.addView(crearTarjeta(setup), 0);
+
+        // 2) Guardado en Firestore
         db.collection(COLECCION)
                 .add(setup)
                 .addOnFailureListener(e ->
@@ -130,15 +132,10 @@ public class SetupActivity extends AppCompatActivity {
                 .get()
                 .addOnSuccessListener(resultado -> {
                     for (DocumentSnapshot doc : resultado.getDocuments()) {
-                        contenedorSetups.addView(crearTarjeta(
-                                doc.getString("numeroSetup"),
-                                doc.getString("corona"),
-                                doc.getString("neumaticos"),
-                                doc.getString("presionFrio"),
-                                doc.getString("presionCaliente"),
-                                doc.getString("alturaEje"),
-                                Boolean.TRUE.equals(doc.getBoolean("tensores")),
-                                doc.getString("notas")));
+                        Map<String, Object> datos = doc.getData();
+                        if (datos != null) {
+                            contenedorSetups.addView(crearTarjeta(datos));
+                        }
                     }
                 })
                 .addOnFailureListener(e ->
@@ -146,9 +143,7 @@ public class SetupActivity extends AppCompatActivity {
     }
 
     // Arma la tarjeta de un setup (se usa al guardar y al cargar desde Firestore)
-    private LinearLayout crearTarjeta(String numeroSetup, String corona, String neumaticos,
-                                      String presionFrio, String presionCaliente,
-                                      String alturaEje, boolean tensores, String notas) {
+    private LinearLayout crearTarjeta(Map<String, Object> s) {
         int padding = getResources().getDimensionPixelSize(R.dimen.padding_card);
         int margen = getResources().getDimensionPixelSize(R.dimen.margin_small);
 
@@ -164,29 +159,43 @@ public class SetupActivity extends AppCompatActivity {
         params.setMargins(0, 0, 0, margen);
         tarjeta.setLayoutParams(params);
 
-        // Encabezado: "Setup usado 2"
-        tarjeta.addView(crearTexto(
-                getString(R.string.label_setup_numero) + " " + valor(numeroSetup),
-                R.color.racing_red, 14, true));
+        // Encabezado: "Setup usado 2" (+ marca si fue el de la mejor vuelta)
+        String encabezado = getString(R.string.label_setup_numero) + " " + texto(s, "numeroSetup");
+        if (Boolean.TRUE.equals(s.get("mejorVuelta"))) {
+            encabezado += "   " + getString(R.string.badge_mejor_vuelta);
+        }
+        tarjeta.addView(crearTexto(encabezado, R.color.racing_red, 14, true));
 
         // Detalles
         tarjeta.addView(crearTexto(
-                getString(R.string.label_corona) + ": " + valor(corona)
-                        + "  •  " + getString(R.string.label_neumaticos) + ": " + valor(neumaticos),
+                getString(R.string.label_clima_card) + ": " + texto(s, "climaC") + " °C"
+                        + "  •  " + getString(R.string.label_pista_card) + ": " + texto(s, "estadoPista"),
                 R.color.text_white, 13, false));
 
         tarjeta.addView(crearTexto(
-                getString(R.string.label_presion_frio) + ": " + valor(presionFrio)
-                        + "  •  " + getString(R.string.label_presion_caliente) + ": " + valor(presionCaliente),
+                getString(R.string.label_corona) + ": " + texto(s, "corona")
+                        + "  •  " + getString(R.string.label_neumaticos) + ": " + texto(s, "neumaticos"),
                 R.color.text_white, 13, false));
 
-        String textoTensores = getString(tensores ? R.string.valor_si : R.string.valor_no);
         tarjeta.addView(crearTexto(
-                getString(R.string.label_altura_eje) + ": " + valor(alturaEje)
+                getString(R.string.label_presion_frio) + ": " + texto(s, "presionFrio")
+                        + "  •  " + getString(R.string.label_presion_caliente) + ": " + texto(s, "presionCaliente"),
+                R.color.text_white, 13, false));
+
+        tarjeta.addView(crearTexto(
+                getString(R.string.label_altura_eje) + ": " + texto(s, "alturaEje")
+                        + "  •  " + getString(R.string.label_barra_delantera) + ": " + texto(s, "barraDelantera"),
+                R.color.text_white, 13, false));
+
+        String textoTensores = getString(
+                Boolean.TRUE.equals(s.get("tensores")) ? R.string.valor_si : R.string.valor_no);
+        tarjeta.addView(crearTexto(
+                getString(R.string.label_alineacion) + ": " + texto(s, "alineacion")
                         + "  •  " + getString(R.string.check_tensores) + ": " + textoTensores,
                 R.color.text_white, 13, false));
 
-        if (notas != null && !notas.isEmpty()) {
+        String notas = texto(s, "notas");
+        if (!notas.equals("-")) {
             tarjeta.addView(crearTexto(notas, R.color.text_gray, 12, false));
         }
 
@@ -206,19 +215,29 @@ public class SetupActivity extends AppCompatActivity {
         return tv;
     }
 
-    // Devuelve el texto, o "-" si está vacío o es nulo
-    private String valor(String t) {
-        return (t == null || t.trim().isEmpty()) ? "-" : t.trim();
+    // Devuelve el valor de un campo como texto, o "-" si falta o está vacío
+    private String texto(Map<String, Object> s, String clave) {
+        Object v = s.get(clave);
+        if (v == null) {
+            return "-";
+        }
+        String t = v.toString().trim();
+        return t.isEmpty() ? "-" : t;
     }
 
     private void limpiarFormulario() {
+        etClima.setText("");
         etCorona.setText("");
         etPresionFrio.setText("");
         etPresionCaliente.setText("");
         etNeumaticos.setText("");
         etAlturaEje.setText("");
+        etBarraDelantera.setText("");
+        etAlineacion.setText("");
         etNotasSetup.setText("");
         cbTensores.setChecked(false);
+        cbMejorVuelta.setChecked(false);
+        rgEstadoPista.check(R.id.rbPistaSeca);
 
         // Usa el nombre recibido desde MainActivity; si no llegó, mensaje genérico
         String mensaje = (nombrePiloto != null)
