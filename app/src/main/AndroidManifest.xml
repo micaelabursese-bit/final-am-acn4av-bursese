@@ -25,17 +25,20 @@
             </intent-filter>
         </activity>
 
-        <!-- Registramos la segunda pantalla -->
-        <activity android:name=".MetricasActivity" />
+        <!-- Pantalla de Métricas -->
+        <activity android:name=".MetricasActivity" android:exported="false" />
 
+        <!-- Pantalla de Experiencia -->
         <activity android:name=".ExperienciaActivity" android:exported="false" />
 
         <!-- Pantalla de Setup del Kart -->
         <activity android:name=".SetupActivity" android:exported="false" />
 
-        <activity
-            android:name=".CargarSesionActivity"
-            android:exported="false" />
+        <!-- Pantalla para cargar una sesión de métricas -->
+        <activity android:name=".CargarSesionActivity" android:exported="false" />
+
+        <!-- Pantalla de Taller (reparaciones y cambios de piezas) -->
+        <activity android:name=".TallerActivity" android:exported="false" />
 
     </application>
 

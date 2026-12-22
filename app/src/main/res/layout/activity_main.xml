@@ -346,6 +346,20 @@
                 android:textColor="@color/text_white"
                 android:textSize="15sp"
                 app:backgroundTint="@null" />
+
+
+            <Button
+                android:id="@+id/btnTaller"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_marginTop="8dp"
+                android:layout_marginBottom="12dp"
+                android:background="@drawable/bg_pill_button"
+                android:fontFamily="@font/barlow_semibold"
+                android:text="@string/btn_taller"
+                android:textColor="@color/text_white"
+                android:textSize="15sp"
+                app:backgroundTint="@null" />
         </LinearLayout>
     </ScrollView>
 </androidx.constraintlayout.widget.ConstraintLayout>

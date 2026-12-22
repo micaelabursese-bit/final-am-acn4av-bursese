@@ -1,0 +1,211 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_screen"
+    android:padding="20dp">
+
+    <Button
+        android:id="@+id/btnVolverTaller"
+        android:layout_width="wrap_content"
+        android:layout_height="36dp"
+        android:layout_marginTop="12dp"
+        android:background="@drawable/bg_pill_button"
+        android:fontFamily="@font/barlow_semibold"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:text="@string/btn_volver"
+        android:textColor="@color/text_white"
+        android:textSize="13sp"
+        app:backgroundTint="@null"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <TextView
+        android:id="@+id/tvTitleTaller"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:fontFamily="@font/barlow_condensed_extrabold_italic"
+        android:includeFontPadding="false"
+        android:text="@string/title_taller"
+        android:textColor="@color/text_white"
+        android:textSize="36sp"
+        app:layout_constraintTop_toBottomOf="@id/btnVolverTaller"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <ScrollView
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginTop="12dp"
+        app:layout_constraintTop_toBottomOf="@id/tvTitleTaller"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <!-- Fecha -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/label_fecha"
+                android:textColor="@color/text_gray"
+                android:textSize="13sp" />
+
+            <Button
+                android:id="@+id/btnFechaTaller"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:layout_marginBottom="12dp"
+                android:background="@drawable/bg_card"
+                android:fontFamily="@font/barlow_medium"
+                android:gravity="start|center_vertical"
+                android:padding="12dp"
+                android:text="@string/btn_seleccionar_fecha"
+                android:textColor="@color/text_white"
+                app:backgroundTint="@null" />
+
+            <!-- Tipo de registro -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/tl_label_tipo"
+                android:textColor="@color/text_gray"
+                android:textSize="13sp" />
+
+            <RadioGroup
+                android:id="@+id/rgTipoTaller"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:layout_marginBottom="12dp"
+                android:orientation="horizontal">
+
+                <RadioButton
+                    android:id="@+id/rbRotura"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:checked="true"
+                    android:text="@string/tl_rb_rotura"
+                    android:textColor="@color/text_white" />
+
+                <RadioButton
+                    android:id="@+id/rbReparacion"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/tl_rb_reparacion"
+                    android:textColor="@color/text_white" />
+
+                <RadioButton
+                    android:id="@+id/rbCambio"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/tl_rb_cambio"
+                    android:textColor="@color/text_white" />
+            </RadioGroup>
+
+            <!-- Pieza -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/tl_label_pieza"
+                android:textColor="@color/text_gray"
+                android:textSize="13sp" />
+
+            <EditText
+                android:id="@+id/etPieza"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:layout_marginBottom="12dp"
+                android:background="@drawable/bg_card"
+                android:hint="@string/tl_hint_pieza"
+                android:inputType="text"
+                android:padding="12dp"
+                android:textColor="@color/text_white"
+                android:textColorHint="@color/text_hint"
+                android:textSize="14sp" />
+
+            <!-- Detalle -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/tl_label_detalle"
+                android:textColor="@color/text_gray"
+                android:textSize="13sp" />
+
+            <EditText
+                android:id="@+id/etDetalleTaller"
+                android:layout_width="match_parent"
+                android:layout_height="90dp"
+                android:layout_marginTop="6dp"
+                android:layout_marginBottom="12dp"
+                android:background="@drawable/bg_card"
+                android:gravity="top|start"
+                android:hint="@string/tl_hint_detalle"
+                android:inputType="textMultiLine"
+                android:padding="12dp"
+                android:textColor="@color/text_white"
+                android:textColorHint="@color/text_hint"
+                android:textSize="14sp" />
+
+            <!-- Costo -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/tl_label_costo"
+                android:textColor="@color/text_gray"
+                android:textSize="13sp" />
+
+            <EditText
+                android:id="@+id/etCostoTaller"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:layout_marginBottom="16dp"
+                android:background="@drawable/bg_card"
+                android:inputType="numberDecimal"
+                android:padding="12dp"
+                android:textColor="@color/text_white"
+                android:textSize="14sp" />
+
+            <Button
+                android:id="@+id/btnGuardarTaller"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:background="@drawable/bg_button_red"
+                android:fontFamily="@font/barlow_semibold"
+                android:text="@string/btn_guardar_taller"
+                android:textColor="@color/text_white"
+                android:textSize="15sp"
+                app:backgroundTint="@null" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
+                android:layout_marginBottom="12dp"
+                android:letterSpacing="0.15"
+                android:text="@string/title_registros_taller"
+                android:textColor="@color/text_muted"
+                android:textSize="11sp"
+                android:textStyle="bold" />
+
+            <LinearLayout
+                android:id="@+id/contenedorTaller"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical" />
+        </LinearLayout>
+    </ScrollView>
+</androidx.constraintlayout.widget.ConstraintLayout>

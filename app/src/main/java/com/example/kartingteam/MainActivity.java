@@ -59,7 +59,17 @@ public class MainActivity extends AppCompatActivity {
             }
         });
 
-        // 5. Glide: carga la foto del piloto desde una URL (con imagen local de respaldo)
+        // 5. Evento Click para la pantalla de Taller (reparaciones y cambios de piezas)
+        Button btnTaller = findViewById(R.id.btnTaller);
+        btnTaller.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Intent intent = new Intent(MainActivity.this, TallerActivity.class);
+                startActivity(intent);
+            }
+        });
+
+        // 6. Glide: carga la foto del piloto desde una URL (con imagen local de respaldo)
         ImageView imgDriver = findViewById(R.id.imgDriver);
         Glide.with(this)
                 .load(URL_FOTO_PILOTO)

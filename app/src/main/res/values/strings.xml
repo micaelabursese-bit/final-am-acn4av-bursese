@@ -130,4 +130,25 @@
     <string name="cs_msg_guardada">Sesión guardada</string>
     <string name="cs_error_nube">No se pudo guardar la sesión en la nube</string>
     <string name="cs_error_cargar">No se pudo cargar la última sesión</string>
+
+
+    <!-- Taller -->
+    <string name="title_taller">Taller</string>
+    <string name="btn_taller">Taller</string>
+    <string name="tl_label_tipo">Tipo de registro</string>
+    <string name="tl_rb_rotura">Rotura</string>
+    <string name="tl_rb_reparacion">Reparación</string>
+    <string name="tl_rb_cambio">Cambio</string>
+    <string name="tl_label_pieza">Pieza</string>
+    <string name="tl_hint_pieza">Ej: cadena, corona, cubo trasero</string>
+    <string name="tl_label_detalle">Qué pasó / qué se hizo</string>
+    <string name="tl_hint_detalle">Escribí el detalle del trabajo</string>
+    <string name="tl_label_costo">Costo ($, opcional)</string>
+    <string name="btn_guardar_taller">Guardar registro</string>
+    <string name="title_registros_taller">REGISTROS DEL TALLER</string>
+    <string name="tl_costo_card">Costo</string>
+    <string name="tl_error_pieza">Escribí la pieza</string>
+    <string name="tl_msg_guardado">Registro guardado</string>
+    <string name="tl_error_nube">No se pudo guardar el registro en la nube</string>
+    <string name="tl_error_cargar">No se pudieron cargar los registros</string>
 </resources>
