@@ -1,8 +1,10 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
     <!-- Base application theme. -->
     <style name="Base.Theme.KartingTeam" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your light theme here. -->
-        <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
+        <!-- Acento naranja del equipo en radio buttons, checkboxes y controles -->
+        <item name="colorPrimary">@color/racing_red</item>
+        <item name="colorControlActivated">@color/racing_red</item>
+        <item name="colorAccent">@color/racing_red</item>
     </style>
 
     <style name="Theme.KartingTeam" parent="Base.Theme.KartingTeam" />
