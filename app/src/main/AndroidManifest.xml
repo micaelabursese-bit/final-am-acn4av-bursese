@@ -14,8 +14,9 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.KartingTeam">
 
+        <!-- Pantalla de arranque: login -->
         <activity
-            android:name=".MainActivity"
+            android:name=".LoginActivity"
             android:exported="true"
             android:windowSoftInputMode="adjustResize">
             <intent-filter>
@@ -24,6 +25,17 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <!-- Pantalla de registro -->
+        <activity
+            android:name=".RegistroActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- Pantalla principal -->
+        <activity
+            android:name=".MainActivity"
+            android:exported="false" />
 
         <!-- Pantalla de Métricas -->
         <activity android:name=".MetricasActivity" android:exported="false" />
