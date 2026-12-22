@@ -182,7 +182,7 @@
     <!-- Clima actual (Retrofit + Open-Meteo) -->
     <string name="btn_traer_clima">Traer clima actual</string>
     <string name="clima_cargando">Consultando el clima…</string>
-    <string name="clima_ok">Clima actual: %1$s °C • %2$s</string>
+    <string name="clima_ok">Clima en %1$s: %2$s °C • %3$s</string>
     <string name="clima_error">No se pudo traer el clima. Revisá tu conexión.</string>
     <string name="clima_despejado">Despejado</string>
     <string name="clima_nublado">Nublado</string>
@@ -191,4 +191,8 @@
     <string name="clima_nieve">Nieve</string>
     <string name="clima_tormenta">Tormenta</string>
     <string name="clima_variable">Variable</string>
+    <string name="label_ciudad">Ciudad de la pista</string>
+    <string name="ciudad_por_defecto">Buenos Aires</string>
+    <string name="clima_error_ciudad_vacia">Escribí la ciudad de la pista</string>
+    <string name="clima_ciudad_no_encontrada">No encontramos esa ciudad. Probá con otro nombre.</string>
 </resources>

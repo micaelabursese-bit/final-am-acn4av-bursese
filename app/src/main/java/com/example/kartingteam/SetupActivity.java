@@ -32,14 +32,12 @@ public class SetupActivity extends AppCompatActivity {
 
     private static final String COLECCION = "setups";
 
-    // API de clima (Open-Meteo, gratuita y sin clave)
+    // APIs gratuitas de Open-Meteo (sin clave): clima y búsqueda de ciudades
     private static final String URL_CLIMA = "https://api.open-meteo.com/";
-    // Coordenadas del lugar (Buenos Aires). Se pueden cambiar por las de la pista.
-    private static final double LATITUD = -34.6037;
-    private static final double LONGITUD = -58.3816;
+    private static final String URL_GEO = "https://geocoding-api.open-meteo.com/";
 
     private RadioGroup rgSetupNumero, rgEstadoPista;
-    private EditText etClima, etCorona, etPresionFrio, etPresionCaliente;
+    private EditText etCiudad, etClima, etCorona, etPresionFrio, etPresionCaliente;
     private EditText etNeumaticos, etAlturaEje, etBarraDelantera, etAlineacion, etNotasSetup;
     private CheckBox cbTensores, cbMejorVuelta;
     private Button btnTraerClima;
@@ -47,6 +45,7 @@ public class SetupActivity extends AppCompatActivity {
     private String nombrePiloto;
     private FirebaseFirestore db;
     private ClimaApi climaApi;
+    private GeoApi geoApi;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -59,6 +58,7 @@ public class SetupActivity extends AppCompatActivity {
         btnTraerClima = findViewById(R.id.btnTraerClima);
         rgSetupNumero = findViewById(R.id.rgSetupNumero);
         rgEstadoPista = findViewById(R.id.rgEstadoPista);
+        etCiudad = findViewById(R.id.etCiudad);
         etClima = findViewById(R.id.etClima);
         etCorona = findViewById(R.id.etCorona);
         etPresionFrio = findViewById(R.id.etPresionFrio);
@@ -72,15 +72,24 @@ public class SetupActivity extends AppCompatActivity {
         cbMejorVuelta = findViewById(R.id.cbMejorVuelta);
         contenedorSetups = findViewById(R.id.contenedorSetups);
 
+        // Ciudad por defecto (se puede cambiar por la de la pista)
+        etCiudad.setText(R.string.ciudad_por_defecto);
+
         // Base de datos en la nube (Firestore)
         db = FirebaseFirestore.getInstance();
 
-        // Cliente Retrofit para traer contenido desde una URL
+        // Clientes Retrofit para traer contenido desde una URL
         climaApi = new Retrofit.Builder()
                 .baseUrl(URL_CLIMA)
                 .addConverterFactory(GsonConverterFactory.create())
                 .build()
                 .create(ClimaApi.class);
+
+        geoApi = new Retrofit.Builder()
+                .baseUrl(URL_GEO)
+                .addConverterFactory(GsonConverterFactory.create())
+                .build()
+                .create(GeoApi.class);
 
         // Dato recibido desde MainActivity (pasaje de datos entre activities)
         nombrePiloto = getIntent().getStringExtra("nombrePiloto");
@@ -93,7 +102,7 @@ public class SetupActivity extends AppCompatActivity {
             }
         });
 
-        // Evento: traer el clima actual desde internet
+        // Evento: traer el clima actual de la ciudad escrita
         btnTraerClima.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -113,12 +122,58 @@ public class SetupActivity extends AppCompatActivity {
         cargarSetupsGuardados();
     }
 
-    // Consulta la temperatura actual a la API y completa el campo "Clima"
+    // Paso 1: busca las coordenadas de la ciudad escrita
     private void traerClima() {
+        String ciudad = etCiudad.getText().toString().trim();
+        if (ciudad.isEmpty()) {
+            Toast.makeText(this, R.string.clima_error_ciudad_vacia, Toast.LENGTH_SHORT).show();
+            return;
+        }
+
         btnTraerClima.setEnabled(false);
         Toast.makeText(this, R.string.clima_cargando, Toast.LENGTH_SHORT).show();
 
-        climaApi.clima(LATITUD, LONGITUD, "temperature_2m,weather_code")
+        geoApi.buscar(ciudad, 1, "es").enqueue(new Callback<GeoRespuesta>() {
+            @Override
+            public void onResponse(Call<GeoRespuesta> call, Response<GeoRespuesta> response) {
+                if (isFinishing()) {
+                    return;
+                }
+
+                GeoRespuesta cuerpo = response.body();
+                if (!response.isSuccessful() || cuerpo == null) {
+                    btnTraerClima.setEnabled(true);
+                    Toast.makeText(SetupActivity.this, R.string.clima_error,
+                            Toast.LENGTH_LONG).show();
+                    return;
+                }
+
+                // Si la ciudad no existe, la API no devuelve "results"
+                if (cuerpo.results == null || cuerpo.results.isEmpty()) {
+                    btnTraerClima.setEnabled(true);
+                    Toast.makeText(SetupActivity.this, R.string.clima_ciudad_no_encontrada,
+                            Toast.LENGTH_LONG).show();
+                    return;
+                }
+
+                consultarClima(cuerpo.results.get(0));
+            }
+
+            @Override
+            public void onFailure(Call<GeoRespuesta> call, Throwable t) {
+                if (isFinishing()) {
+                    return;
+                }
+                btnTraerClima.setEnabled(true);
+                Toast.makeText(SetupActivity.this, R.string.clima_error,
+                        Toast.LENGTH_LONG).show();
+            }
+        });
+    }
+
+    // Paso 2: con las coordenadas, consulta la temperatura actual y completa el campo "Clima"
+    private void consultarClima(GeoRespuesta.Lugar lugar) {
+        climaApi.clima(lugar.latitude, lugar.longitude, "temperature_2m,weather_code")
                 .enqueue(new Callback<ClimaRespuesta>() {
                     @Override
                     public void onResponse(Call<ClimaRespuesta> call, Response<ClimaRespuesta> response) {
@@ -139,7 +194,7 @@ public class SetupActivity extends AppCompatActivity {
 
                         String estado = getString(descripcionClima(cuerpo.current.codigo));
                         Toast.makeText(SetupActivity.this,
-                                getString(R.string.clima_ok, temperatura, estado),
+                                getString(R.string.clima_ok, lugar.name, temperatura, estado),
                                 Toast.LENGTH_LONG).show();
                     }
 
