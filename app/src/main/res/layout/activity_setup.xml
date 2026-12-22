@@ -100,7 +100,7 @@
                     android:textColor="@color/text_white" />
             </RadioGroup>
 
-            <!-- NUEVO: Temperatura del día -->
+            <!-- Temperatura del día -->
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -113,14 +113,29 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="6dp"
-                android:layout_marginBottom="12dp"
+                android:layout_marginBottom="8dp"
                 android:background="@drawable/bg_card"
                 android:inputType="numberDecimal"
                 android:padding="12dp"
                 android:textColor="@color/text_white"
                 android:textSize="14sp" />
 
-            <!-- NUEVO: Estado de la pista -->
+            <!-- Trae el clima actual desde internet (Retrofit) -->
+            <Button
+                android:id="@+id/btnTraerClima"
+                android:layout_width="wrap_content"
+                android:layout_height="36dp"
+                android:layout_marginBottom="12dp"
+                android:background="@drawable/bg_pill_button"
+                android:fontFamily="@font/barlow_semibold"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp"
+                android:text="@string/btn_traer_clima"
+                android:textColor="@color/text_white"
+                android:textSize="13sp"
+                app:backgroundTint="@null" />
+
+            <!-- Estado de la pista -->
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -264,7 +279,7 @@
                 android:textColor="@color/text_white"
                 android:textSize="14sp" />
 
-            <!-- Altura de eje + NUEVO: Barra delantera -->
+            <!-- Altura de eje + Barra delantera -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -326,7 +341,7 @@
                 </LinearLayout>
             </LinearLayout>
 
-            <!-- NUEVO: Alineación -->
+            <!-- Alineación -->
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -355,7 +370,7 @@
                 android:text="@string/check_tensores"
                 android:textColor="@color/text_white" />
 
-            <!-- NUEVO: Mejor vuelta -->
+            <!-- Mejor vuelta -->
             <CheckBox
                 android:id="@+id/cbMejorVuelta"
                 android:layout_width="wrap_content"

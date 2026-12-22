@@ -178,4 +178,17 @@
     <string name="btn_cerrar_sesion">Cerrar sesión</string>
     <string name="au_msg_sesion_cerrada">Sesión cerrada</string>
     <string name="au_error_usuario">No se pudo cargar tu perfil</string>
+
+    <!-- Clima actual (Retrofit + Open-Meteo) -->
+    <string name="btn_traer_clima">Traer clima actual</string>
+    <string name="clima_cargando">Consultando el clima…</string>
+    <string name="clima_ok">Clima actual: %1$s °C • %2$s</string>
+    <string name="clima_error">No se pudo traer el clima. Revisá tu conexión.</string>
+    <string name="clima_despejado">Despejado</string>
+    <string name="clima_nublado">Nublado</string>
+    <string name="clima_niebla">Niebla</string>
+    <string name="clima_lluvia">Lluvia</string>
+    <string name="clima_nieve">Nieve</string>
+    <string name="clima_tormenta">Tormenta</string>
+    <string name="clima_variable">Variable</string>
 </resources>
