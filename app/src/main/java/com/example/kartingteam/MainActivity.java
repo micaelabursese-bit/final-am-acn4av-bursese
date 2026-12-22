@@ -7,11 +7,16 @@ import android.view.View;
 import android.widget.Button;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
+import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
 
 import com.bumptech.glide.Glide;
+import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.auth.FirebaseUser;
+import com.google.firebase.firestore.FirebaseFirestore;
 
 public class MainActivity extends AppCompatActivity {
 
@@ -19,10 +24,24 @@ public class MainActivity extends AppCompatActivity {
     private static final String URL_FOTO_PILOTO =
             "https://raw.githubusercontent.com/micaelabursese-bit/parcial-1-am-acn5av-bursese/main/app/src/main/res/drawable/foto_piloto.png";
 
+    private FirebaseAuth auth;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+
+        // Si no hay sesión iniciada, vuelve al login
+        auth = FirebaseAuth.getInstance();
+        FirebaseUser usuario = auth.getCurrentUser();
+        if (usuario == null) {
+            irALogin();
+            return;
+        }
+
         setContentView(R.layout.activity_main);
+
+        // 0. Saludo con los datos del usuario (documento de Firestore)
+        cargarPerfil(usuario);
 
         // 1. Inserción dinámica por código (Barra de progreso)
         LinearLayout progressContainer = findViewById(R.id.containerProgressBar);
@@ -69,7 +88,19 @@ public class MainActivity extends AppCompatActivity {
             }
         });
 
-        // 6. Glide: carga la foto del piloto desde una URL (con imagen local de respaldo)
+        // 6. Evento Click para cerrar sesión
+        Button btnCerrarSesion = findViewById(R.id.btnCerrarSesion);
+        btnCerrarSesion.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                auth.signOut();
+                Toast.makeText(MainActivity.this, R.string.au_msg_sesion_cerrada,
+                        Toast.LENGTH_SHORT).show();
+                irALogin();
+            }
+        });
+
+        // 7. Glide: carga la foto del piloto desde una URL (con imagen local de respaldo)
         ImageView imgDriver = findViewById(R.id.imgDriver);
         Glide.with(this)
                 .load(URL_FOTO_PILOTO)
@@ -77,6 +108,34 @@ public class MainActivity extends AppCompatActivity {
                 .error(R.drawable.foto_piloto)
                 .centerCrop()
                 .into(imgDriver);
+    }
+
+    // Trae el documento usuarios/{uid} de Firestore y muestra nombre y rol
+    private void cargarPerfil(FirebaseUser usuario) {
+        TextView tvSaludo = findViewById(R.id.tvSaludo);
+        FirebaseFirestore.getInstance()
+                .collection("usuarios")
+                .document(usuario.getUid())
+                .get()
+                .addOnSuccessListener(doc -> {
+                    if (doc.exists()) {
+                        String nombre = doc.getString("nombre");
+                        String rol = doc.getString("rol");
+                        tvSaludo.setText(getString(R.string.au_saludo,
+                                nombre != null ? nombre : "-",
+                                rol != null ? rol : "-"));
+                    }
+                })
+                .addOnFailureListener(e ->
+                        Toast.makeText(this, R.string.au_error_usuario, Toast.LENGTH_LONG).show());
+    }
+
+    // Vuelve al login y cierra la pantalla actual
+    private void irALogin() {
+        Intent intent = new Intent(this, LoginActivity.class);
+        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+        startActivity(intent);
+        finish();
     }
 
     private void generarBarrasProgresoDinamicas(LinearLayout container) {
